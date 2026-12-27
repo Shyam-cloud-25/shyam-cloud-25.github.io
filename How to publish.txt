@@ -1,0 +1,36 @@
+Publish the website on GitHub Pages (free)
+
+Use your personal account shyam-cloud-25, not a company account.
+
+1. Create the repository
+   On github.com choose New repository.
+   Name: shyam-cloud-25.github.io   (exactly this name)
+   Visibility: Public
+   Do not add a README. Choose Create repository.
+
+2. Send the files
+   Unzip this file. Open a terminal inside the folder shyam-cloud-25.github.io and run:
+
+   git init -b main
+   git config user.name "Shyam Singh Bhadauria"
+   git config user.email "shyambhadauria1912@gmail.com"
+   git add .
+   git commit -m "Publish my portfolio"
+   git remote add origin https://github.com/shyam-cloud-25/shyam-cloud-25.github.io.git
+   git push -u origin main
+
+3. Turn on GitHub Pages
+   In the repository open Settings, then Pages.
+   Under Build and deployment, set Source to GitHub Actions.
+
+4. Publish
+   Open the Actions tab, choose Scan and publish, then Run workflow.
+   The very first run can be red because step 3 was not done yet. That is normal.
+   When all four jobs are green, the website is live:
+
+   https://shyam-cloud-25.github.io
+
+To change something later, edit the files in the site folder and push again.
+The pipeline checks the change and publishes it by itself.
+
+The name and email in step 2 become public with the commit.
