@@ -178,7 +178,7 @@
     const phone = !matchMedia('(min-width:901px)').matches, line = !matchMedia('(min-width:1000px) and (min-height:640px)').matches;
     const plan = [['.band header .lead,.invite' + (phone ? ',.what' : ''), 'words', .02], ['.panel .sign,.next .sign', 'roll'], ['.panel h3,.panel .say', 'up', .09], ['.panel .ticks li', 'left', .1], ['.panel .logos .disc', 'pop', .05], ['.panel .btns,.projects .note', 'up'], ['.panel .screen', 'swing'],
       ['.wk-list button', 'left', .06], ['.wk-pane .film,.mon .film,.cinema .player,.arch .scroll', 'open'], ['.wk-pane .txt,.wk-pane .seen', 'up', .1], ['.replay:not(.flip) .side', 'left'], ['.replay.flip .side', 'right'], ['.replay h3', 'up'], ['.beats button', 'up', .09], ['.solved>li>*', 'up', .1], ['.eyes button', 'right', .1],
-      ['.kit h3', 'left'], ['.kit .tool,.used li', 'pop', .04], ['.tools .key>span', 'up', .05], ['.ways>*,.out .three p', 'pop', .1], ['.contact .btns,.used .more,.arch figcaption,.duo p', 'up', .08], ['.chap button', 'up', .045], ['.next>:not(.sign)', 'left', .08], ['.foot p', 'up', .07],
+      ['.kit h3', 'left'], ['.kit .tool,.used li', 'pop', .04], ['.tools .key>span', 'up', .05], ['.ways>*,.out .three p', 'pop', .1], ['.contact .btns,.arch figcaption,.duo p', 'up', .08], ['.chap button', 'up', .045], ['.next>:not(.sign)', 'left', .08], ['.foot p', 'up', .07],
       ...(phone ? [['.role,.creed,.pin .btns', 'up', .1]] : []), ...(line ? [['.also .stop', 'pop', .09]] : []), ...(matchMedia('(min-width:1000px)').matches ? [] : [['.steps .pic', 'open'], ['.steps h3,.steps p,.steps .vals', 'up', .08]])];
     const kind = new Map(), all = $$(plan.map(p => p[0]).join(',')), rank = new Map(all.map((e, i) => [e, i])), wait = new Set();
     plan.forEach(([q, type, gap = .07], n) => $$(q).forEach(e => { if (!kind.has(e)) kind.set(e, { type, gap, n }); }));
@@ -205,15 +205,5 @@
   /* copy the email address or the phone number */
   $$('[data-copy]').forEach(b => { const was = b.textContent; b.addEventListener('click', async () => { let ok = true; try { await navigator.clipboard.writeText(b.dataset.copy); } catch { ok = false; } b.textContent = ok ? 'Copied' : b.dataset.copy; setTimeout(() => { b.textContent = was; }, 2200); }); });
 
-  /* the link to the security checks only makes sense on the live address */
-  const pipe = $('#pipe'); if (pipe && location.hostname.endsWith('github.io')) pipe.hidden = false;
   window.ready = true;
-}
-
-/* preview only: the PDF files are part of the website folder, not of this preview */
-{
-  const note = document.createElement('p'); note.setAttribute('role', 'status');
-  note.style.cssText = 'position:fixed;left:50%;bottom:26px;z-index:99;margin:0;padding:15px 24px;border-radius:99px;background:#fbf5e9;color:#0b0d22;font-weight:700;font-size:17px;line-height:1.3;box-shadow:0 18px 50px -12px rgba(0,0,0,.7);transform:translate(-50%,calc(100% + 40px));transition:transform .35s;max-width:92vw;text-align:center';
-  document.body.append(note); let t = 0;
-  document.addEventListener('click', e => { if (!e.target.closest('[data-file]')) return; e.preventDefault(); note.textContent = 'This PDF opens on the published website.'; note.style.transform = 'translate(-50%,0)'; clearTimeout(t); t = setTimeout(() => { note.style.transform = 'translate(-50%,calc(100% + 40px))'; }, 3200); });
 }
