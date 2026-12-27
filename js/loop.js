@@ -37,7 +37,7 @@ DevLoop.STAGES = [
   { name: 'Plan', icon: 'terraform.svg', at: .100, label: [0, -52], does: 'Terraform plans are checked by Checkov' },
   { name: 'Code', icon: 'github.svg', at: .176, label: [0, -52], does: 'Gitleaks looks for secrets in every change' },
   { name: 'Build', icon: 'docker.svg', at: .254, label: [0, 66], does: 'Multi-stage Docker images with cached layers' },
-  { name: 'Test', icon: 'sonar.svg', at: .340, label: [0, 66], does: 'Unit tests and a SonarQube quality gate' },
+  { name: 'Test', icon: 'sonar.svg', at: .340, label: [0, 66], does: 'Unit tests and a SonarCloud quality gate' },
   { name: 'Release', icon: 'trivy.svg', at: .600, label: [0, -52], does: 'Trivy scans the image, then a person approves' },
   { name: 'Deploy', icon: 'kubernetes.svg', at: .676, label: [0, -52], does: 'The same tested image rolls out on Kubernetes' },
   { name: 'Operate', icon: 'azure.svg', at: .754, label: [0, 66], does: 'Least privilege roles and no stored passwords' },
